@@ -1,0 +1,76 @@
+@model IEnumerable<BarbieShopApp.Models.AdBlock>
+@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold mb-4" style="color: #ff69b4;">Панель управления Barbie Shop</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-4 h-100 border-0 rounded-4 bg-white">
+                <h5 class="card-title fw-bold mb-3" style="color: #ff69b4;">Email уведомлений</h5>
+                <form asp-action="UpdateEmail" method="post">
+                    <div class="mb-3">
+                        <input type="email" name="newEmail" class="form-control rounded-3" value="@ViewBag.NotificationEmail" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill text-white fw-semibold">Сохранить</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4 h-100 border-0 rounded-4 bg-white">
+                <h5 class="card-title fw-bold mb-3" style="color: #ff69b4;">Добавить рекламный баннер</h5>
+                <form asp-action="AddAd" method="post" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Страница</label>
+                        <select name="pageName" class="form-select rounded-3">
+                            <option value="Главная">Главная</option>
+                            <option value="Куклы">Куклы</option>
+                            <option value="Одежда">Одежда</option>
+                        </select>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">URL изображения</label>
+                        <input type="text" name="imageUrl" class="form-control rounded-3" placeholder="https://..." required />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Ссылка перехода (необязательно)</label>
+                        <input type="text" name="targetUrl" class="form-control rounded-3" placeholder="https://..." />
+                    </div>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-success rounded-pill px-4 text-white fw-semibold">Добавить баннер</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-4 mt-4 mb-5 border-0 rounded-4 bg-white">
+        <h5 class="card-title fw-bold mb-3" style="color: #ff69b4;">Активные баннеры</h5>
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Страница</th>
+                    <th>Превью</th>
+                    <th class="text-end">Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ad in Model)
+                {
+                    <tr>
+                        <td><span class="badge bg-secondary rounded-pill">@ad.PageName</span></td>
+                        <td><img src="@ad.ImageUrl" style="max-height: 50px; max-width: 150px;" class="rounded-3 shadow-sm" /></td>
+                        <td class="text-end">
+                            <form asp-action="DeleteAd" asp-route-id="@ad.Id" method="post">
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

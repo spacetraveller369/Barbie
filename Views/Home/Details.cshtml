@@ -1,0 +1,63 @@
+@model BarbieShopApp.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container mt-5">
+    <div class="row card flex-row shadow-sm border-0 overflow-hidden p-0 rounded-4 bg-white">
+        <div class="col-md-6 p-0">
+            <img src="@Model.ImageUrl" class="w-100 object-fit-cover" style="height: 450px;" alt="@Model.Name">
+        </div>
+        <div class="col-md-6 p-5 d-flex flex-column justify-content-center">
+            <h2 class="fw-bold mb-3" style="color: #ff69b4;">@Model.Name</h2>
+            <p class="text-muted lead">@Model.Description</p>
+            <h3 class="fw-bold my-4" style="color: #ff69b4;">@Model.Price грн.</h3>
+            <button class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm align-self-start text-white fw-semibold">Добавить в коллекцию</button>
+        </div>
+    </div>
+
+    <div class="mt-5 card shadow-sm p-4 mb-5 border-0 rounded-4 bg-white">
+        <h4 class="fw-bold mb-4" style="color: #ff69b4;">💬 Отзывы покупателей (@Model.Reviews.Count)</h4>
+
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <form asp-action="AddReview" method="post" class="mb-4">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ваш аккаунт: <span style="color: #ff69b4;">@User.Identity.Name</span></label>
+                    <textarea name="text" class="form-control rounded-3" rows="3" placeholder="Поделитесь вашим мнением о кукле..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">Отправить отзыв</button>
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-warning rounded-pill px-4 border-0" role="alert">
+                Войдите в систему, чтобы оставить отзыв на эту модель.
+            </div>
+        }
+
+        <hr />
+
+        <div class="reviews-list">
+            @if (!Model.Reviews.Any())
+            {
+                <p class="text-muted text-center py-3">Отзывов пока нет. Оставьте первый отзыв!</p>
+            }
+            else
+            {
+                @foreach (var review in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+                {
+                    <div class="p-3 mb-3 rounded-3 shadow-sm" style="background-color: #fff5f8; border-left: 4px solid #ff69b4;">
+                        <div class="d-flex justify-content-between text-muted small mb-2">
+                            <strong style="color: #4a4a4a;">@review.UserEmail</strong>
+                            <span>@review.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                        </div>
+                        <p class="mb-0 text-dark">@review.Text</p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,91 @@
+@model IEnumerable<BarbieShopApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Barbie Одежда";
+}
+
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 24px;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .glass-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 20px 40px rgba(255, 20, 147, 0.15);
+        border: 1px solid rgba(255, 51, 153, 0.3);
+    }
+    .barbie-btn {
+        background: linear-gradient(135deg, #ff3399 0%, #ff66b2 100%);
+        color: #ffffff !important;
+        font-weight: 600;
+        letter-spacing: 1px;
+        border: none;
+        box-shadow: 0 4px 15px rgba(255, 51, 153, 0.3);
+        transition: all 0.3s ease;
+    }
+    .barbie-btn:hover {
+        background: linear-gradient(135deg, #e60073 0%, #ff3399 100%);
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(255, 51, 153, 0.5);
+    }
+    .main-title {
+        font-weight: 300;
+        color: #331a24;
+        letter-spacing: -1px;
+    }
+    .main-title strong {
+        font-weight: 700;
+        color: #ff3399;
+    }
+    .product-img {
+        border-radius: 20px 20px 0 0;
+        transition: transform 0.5s ease;
+    }
+    .glass-card:hover .product-img {
+        transform: scale(1.02);
+    }
+</style>
+
+@if (ViewBag.Banner != null)
+{
+    <div class="w-100 mb-5 overflow-hidden shadow-sm border border-4 border-white" style="border-radius: 28px;">
+        <a href="@(ViewBag.Banner.TargetUrl ?? "#")" target="_blank">
+            <img src="@ViewBag.Banner.ImageUrl" class="w-100 object-fit-cover" style="height: 240px;" alt="Реклама">
+        </a>
+    </div>
+}
+
+<div class="text-center my-5">
+    <h1 class="display-5 main-title">Гардеробная <strong>Barbie Apparels</strong></h1>
+    <p class="text-muted fw-light" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Премиальные наряды, дизайнерские платья и стильные луки для твоих любимых моделей.</p>
+</div>
+
+<div class="container mb-5">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 glass-card p-2">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="overflow-hidden" style="border-radius: 20px;">
+                        <img src="@item.ImageUrl" class="card-img-top object-fit-cover product-img" style="height: 280px;" alt="@item.Name">
+                    </a>
+                    <div class="card-body d-flex flex-column p-4">
+                        <h5 class="fw-bold mb-2">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none text-dark" style="letter-spacing: -0.5px;">@item.Name</a>
+                        </h5>
+                        <p class="card-text text-muted flex-grow-1 fw-light mb-4" style="font-size: 0.88rem; line-height: 1.5;">@item.Description</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="fs-4 fw-bold" style="color: #ff3399;">@item.Price грн.</span>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn barbie-btn btn-sm px-4 rounded-pill py-2">ПОДРОБНЕЕ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
