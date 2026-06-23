@@ -15,4 +15,7 @@ public class ApplicationDbContext : IdentityDbContext
     public DbSet<Review> Reviews { get; set; }
     public DbSet<AdBlock> AdBlocks { get; set; }
     public DbSet<ContactMessage> ContactMessages { get; set; }
+    public virtual DbSet<Category> Categories { get; set; } = null!;
+    public virtual DbSet<User> UserEntities { get; set; } = null!; 
+    public virtual DbSet<Order> Orders { get; set; } = null!;
 }

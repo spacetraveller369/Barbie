@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BarbieShopApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+39bb146a0e0df701650123418d0cd57f03b3b8e1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53f74fcd5e79bee9ed91722d8a2f61427846708c")]
 [assembly: System.Reflection.AssemblyProductAttribute("BarbieShopApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BarbieShopApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
